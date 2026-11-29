@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Games by Stavros</title>
+<meta name="description" content="Classic board games, ported to the browser by Stavros. No account needed!">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="intro">
+    <h1>Games</h1>
+    <p class="tagline">Classic board games, ported to the browser by Stavros. No account needed!</p>
+  </header>
+
+  <ul id="games" class="games" role="list"></ul>
+</main>
+
+<footer>
+  <p>Made by <a href="https://www.stavros.io">Stavros</a>.</p>
+</footer>
+
+<script src="games.js"></script>
+<script>
+  // The cards are built here rather than written into the HTML so that games.js
+  // stays the single place to add a game, and so the page works from file://
+  // where fetching a JSON file would fail.
+  const list = document.getElementById("games");
+
+  for (const game of GAMES) {
+    const card = document.createElement("li");
+    card.className = "card";
+
+    const icon = document.createElement("img");
+    icon.className = "icon";
+    icon.src = game.icon;
+    icon.alt = "";
+    icon.loading = "lazy";
+    card.append(icon);
+
+    const title = document.createElement("h2");
+    title.className = "card-title";
+    const play = document.createElement("a");
+    play.className = "play";
+    play.href = game.url;
+    play.textContent = game.name;
+    title.append(play);
+    card.append(title);
+
+    const description = document.createElement("p");
+    description.className = "description";
+    description.textContent = game.description;
+    card.append(description);
+
+    const source = document.createElement("a");
+    source.className = "source";
+    source.href = game.repo;
+    source.textContent = "Source";
+    // The visible text is the same on every card, so screen readers need the
+    // game name to tell the links apart.
+    source.setAttribute("aria-label", `Source code for ${game.name}`);
+    card.append(source);
+
+    list.append(card);
+  }
+</script>
+</body>
+</html>
