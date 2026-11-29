@@ -16,6 +16,12 @@ Then visit <http://localhost:8000>.
 
 Opening `index.html` directly from disk works, but browsers block the local font there, so it falls back to the system font; use the local server to see the real look.
 
+## Install as an app
+
+`manifest.webmanifest` makes the site installable, and names it "Games". The three PNG icons were generated once from the artwork in `favicon.svg` with ImageMagick. The maskable one has a full-bleed green square background and a smaller die, because launchers crop maskable icons to their own shape and only the middle 80% is guaranteed to survive.
+
+`install.js` adds an install card above the bottom of the page. Browsers that offer an install prompt (Chrome, Edge, Samsung Internet) show it with an Install button; iOS Safari shows the same card with Add to Home Screen instructions instead. Dismissing the card stores `games-install-dismissed` in localStorage, and the card is never shown again. When the site is launched from the home screen, links to other sites open in a new browsing context (usually the full browser), so games do not open inside the app window with a browser bar, and the install card is not shown at all.
+
 ## Add a game
 
 Add one line to the `GAMES` array in `games.js`:
