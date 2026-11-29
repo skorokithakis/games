@@ -5,12 +5,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Games by Stavros</title>
 <meta name="description" content="Classic board games, ported to the browser by Stavros. No account needed!">
+<meta name="theme-color" content="#123f2c">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="decor" aria-hidden="true">
+  <!-- Scattered game pieces live behind the content and only ever sit in the
+       felt margins, so they never cover text. -->
+  <svg class="decor-piece tokens tokens-a" viewBox="0 0 130 100">
+    <g transform="rotate(-14 34 50)">
+      <circle cx="34" cy="50" r="28" fill="#e6d9bd" stroke="#1c4a33" stroke-width="5"/>
+      <circle cx="34" cy="50" r="14" fill="none" stroke="#c96a4a" stroke-width="4" stroke-dasharray="7 6"/>
+    </g>
+    <g transform="rotate(8 78 40)">
+      <circle cx="78" cy="40" r="26" fill="#c96a4a" stroke="#f7efdb" stroke-width="5"/>
+      <circle cx="78" cy="40" r="13" fill="none" stroke="#f7efdb" stroke-width="4" stroke-dasharray="7 6"/>
+    </g>
+    <g transform="rotate(-4 96 80)">
+      <circle cx="96" cy="80" r="22" fill="#e8c45c" stroke="#1c4a33" stroke-width="5"/>
+      <circle cx="96" cy="80" r="11" fill="none" stroke="#1c4a33" stroke-width="4" stroke-dasharray="6 5"/>
+    </g>
+  </svg>
+
+  <svg class="decor-piece dice dice-a" viewBox="0 0 100 100">
+    <rect x="7" y="7" width="86" height="86" rx="20" fill="#f8f1e2" stroke="#1c4a33" stroke-width="5"/>
+    <circle cx="32" cy="32" r="6.5" fill="#1c4a33"/>
+    <circle cx="68" cy="68" r="6.5" fill="#1c4a33"/>
+  </svg>
+
+  <svg class="decor-piece dice dice-b" viewBox="0 0 100 100">
+    <rect x="7" y="7" width="86" height="86" rx="20" fill="#f8f1e2" stroke="#1c4a33" stroke-width="5"/>
+    <circle cx="30" cy="30" r="6" fill="#1c4a33"/>
+    <circle cx="50" cy="50" r="6" fill="#1c4a33"/>
+    <circle cx="70" cy="70" r="6" fill="#1c4a33"/>
+  </svg>
+
+  <svg class="decor-piece meeple meeple-a" viewBox="0 0 100 120">
+    <g stroke="#6b4319" stroke-width="3.5" stroke-linejoin="round" fill="#d9a04d">
+      <circle cx="50" cy="19" r="15"/>
+      <path d="M50 33 C44 33 39 37 37 43 L25 50 C19 53 17 60 21 65 C25 70 31 70 36 66 L42 60 L42 76 L30 97 C27 101 28 107 32 110 C36 113 41 111 44 106 L50 94 L56 106 C59 111 64 113 68 110 C72 107 73 101 70 97 L58 76 L58 60 L64 66 C69 70 75 70 79 65 C83 60 81 53 75 50 L63 43 C61 37 56 33 50 33 Z"/>
+    </g>
+  </svg>
+
+  <svg class="decor-piece meeple meeple-b" viewBox="0 0 100 120">
+    <g stroke="#6b3a2b" stroke-width="3.5" stroke-linejoin="round" fill="#d97b5a">
+      <circle cx="50" cy="19" r="15"/>
+      <path d="M50 33 C44 33 39 37 37 43 L25 50 C19 53 17 60 21 65 C25 70 31 70 36 66 L42 60 L42 76 L30 97 C27 101 28 107 32 110 C36 113 41 111 44 106 L50 94 L56 106 C59 111 64 113 68 110 C72 107 73 101 70 97 L58 76 L58 60 L64 66 C69 70 75 70 79 65 C83 60 81 53 75 50 L63 43 C61 37 56 33 50 33 Z"/>
+    </g>
+  </svg>
+
+  <svg class="decor-piece tokens tokens-b" viewBox="0 0 110 90">
+    <g transform="rotate(12 50 42)">
+      <circle cx="50" cy="42" r="27" fill="#e8c45c" stroke="#1c4a33" stroke-width="5"/>
+      <circle cx="50" cy="42" r="13" fill="none" stroke="#1c4a33" stroke-width="4" stroke-dasharray="7 6"/>
+    </g>
+    <g transform="rotate(-9 82 62)">
+      <circle cx="82" cy="62" r="21" fill="#e6d9bd" stroke="#1c4a33" stroke-width="5"/>
+      <circle cx="82" cy="62" r="10" fill="none" stroke="#c96a4a" stroke-width="4" stroke-dasharray="6 5"/>
+    </g>
+  </svg>
+</div>
+
 <main>
   <header class="intro">
     <h1>Games</h1>
+    <svg class="title-swoosh" viewBox="0 0 120 12" aria-hidden="true">
+      <path d="M3 9 C 26 3, 46 10, 69 6 S 103 2, 117 6" fill="none" stroke="#e8c45c" stroke-width="4.5" stroke-linecap="round"/>
+    </svg>
     <p class="tagline">Classic board games, ported to the browser by Stavros. No account needed!</p>
   </header>
 
@@ -31,13 +92,22 @@
   for (const game of GAMES) {
     const card = document.createElement("li");
     card.className = "card";
+    card.style.setProperty("--game-colour", game.colour);
+
+    const band = document.createElement("div");
+    band.className = "card-band";
+
+    const tile = document.createElement("div");
+    tile.className = "icon-tile";
 
     const icon = document.createElement("img");
     icon.className = "icon";
     icon.src = game.icon;
     icon.alt = "";
     icon.loading = "lazy";
-    card.append(icon);
+    tile.append(icon);
+    band.append(tile);
+    card.append(band);
 
     const title = document.createElement("h2");
     title.className = "card-title";
@@ -53,14 +123,25 @@
     description.textContent = game.description;
     card.append(description);
 
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    // This is the visual Play button. The card title is the actual link, and
+    // its stretched ::after covers the whole card, so this button only needs
+    // to look clickable and must stay out of the accessibility tree.
+    const playButton = document.createElement("span");
+    playButton.className = "play-button";
+    playButton.textContent = "Play";
+    playButton.setAttribute("aria-hidden", "true");
+
     const source = document.createElement("a");
     source.className = "source";
     source.href = game.repo;
     source.textContent = "Source";
-    // The visible text is the same on every card, so screen readers need the
-    // game name to tell the links apart.
     source.setAttribute("aria-label", `Source code for ${game.name}`);
-    card.append(source);
+
+    actions.append(playButton, source);
+    card.append(actions);
 
     list.append(card);
   }

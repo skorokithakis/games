@@ -14,12 +14,14 @@ python3 -m http.server
 
 Then visit <http://localhost:8000>.
 
+Opening `index.html` directly from disk works, but browsers block the local font there, so it falls back to the system font; use the local server to see the real look.
+
 ## Add a game
 
 Add one line to the `GAMES` array in `games.js`:
 
 ```js
-{ slug: "example", name: "Example", url: "https://example.stavros.io", icon: "https://example.stavros.io/icon.svg", repo: "https://github.com/skorokithakis/example", description: "One line about the game." },
+{ slug: "example", name: "Example", url: "https://example.stavros.io", icon: "https://example.stavros.io/icon.svg", repo: "https://github.com/skorokithakis/example", description: "One line about the game.", colour: "#a0dcb0" },
 ```
 
 - `slug` is unused today. It is reserved for when each game lives at `games.stavros.io/<slug>`.
@@ -28,6 +30,7 @@ Add one line to the `GAMES` array in `games.js`:
 - `icon` is the game's icon, linked from the game's own live site. This repo keeps no copies.
 - `repo` is the source repository, linked from the card.
 - `description` is the one-line blurb under the name.
+- `colour` is the pastel colour of the card's top band. Card text stays dark, so any pastel works.
 
 ## Later: games at games.stavros.io/<slug>
 
