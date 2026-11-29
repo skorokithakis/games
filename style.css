@@ -36,8 +36,18 @@ body {
   overflow-x: clip;
   background-color: #123f2c;
   background-image:
-    /* Fine grain so the felt reads as cloth rather than flat colour. */
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"),
+    /* Fine grain so the felt reads as cloth rather than flat colour. The
+       noise comes out of feTurbulence about half transparent, which made the
+       first version of this grain almost invisible, so the alpha channel is
+       forced to 1 here. The filter works in sRGB so that the average noise is
+       mid grey, which soft-light leaves alone; the 0.06 intercept then lifts
+       it just enough to keep the felt as bright as it was with the old grain.
+       The owner chose this strength after seeing stronger ones side by side:
+       raising the slope on the colour channels adds contrast, and he passed
+       over 1.5, while 2.5 reads as image noise around the tagline. Stretched
+       noise for visible fibres was tried and rejected, because it looks like
+       woven canvas rather than felt. */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='1' intercept='.06'/%3E%3CfeFuncG type='linear' slope='1' intercept='.06'/%3E%3CfeFuncB type='linear' slope='1' intercept='.06'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E"),
     radial-gradient(130% 100% at 50% 42%, transparent 52%, rgb(2 18 12 / 62%) 100%),
     radial-gradient(90% 70% at 50% 18%, #2d7c57 0%, #1a5c41 46%, #0d3323 100%);
   background-size: 180px 180px, auto, auto;
