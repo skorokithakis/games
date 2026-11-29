@@ -32,6 +32,8 @@ Add one line to the `GAMES` array in `games.js`:
 - `description` is the one-line blurb under the name.
 - `colour` is the pastel colour of the card's top band. Card text stays dark, so any pastel works.
 
+The link preview image, `og-image.jpg`, is a screenshot of the page at 1200x630. It does not update itself: after you add a game, take the screenshot again and replace the file.
+
 ## Later: games at games.stavros.io/<slug>
 
 Not done yet. Each game currently lives on its own subdomain. Eventually each will live at `games.stavros.io/<slug>`, so they share one origin and one URL space.
