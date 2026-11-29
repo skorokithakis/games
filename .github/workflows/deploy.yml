@@ -1,0 +1,123 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  # Sent by notify-games.yml in each game repo.
+  repository_dispatch:
+    types: [game-updated]
+
+# One deployment at a time. Queued runs wait instead of being cancelled, so a
+# push that lands mid-deploy still ends up published.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the landing page
+        uses: actions/checkout@v7
+        with:
+          path: landing
+
+      - name: Check out Quarto
+        uses: actions/checkout@v7
+        with:
+          repository: skorokithakis/quarto
+          path: games/quarto
+
+      - name: Check out Just One
+        uses: actions/checkout@v7
+        with:
+          repository: skorokithakis/justone
+          path: games/justone
+
+      - name: Check out So Clover
+        uses: actions/checkout@v7
+        with:
+          repository: skorokithakis/soclover
+          path: games/soclover
+
+      # Dotfiles and dot-directories are repository metadata (.git, .github,
+      # .gnosis and so on) and must not be published. CNAME is omitted because
+      # the custom domain is configured in the Pages settings; README.md is
+      # documentation for this repository only.
+      - name: Assemble the static parts of the site
+        run: |
+          mkdir -p dist
+          rsync -a --exclude='.*' --exclude='CNAME' --exclude='README.md' landing/ dist/
+          rsync -a --exclude='.*' games/quarto/ dist/quarto/
+          rsync -a --exclude='.*' games/justone/ dist/justone/
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: 11
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: games/soclover/pnpm-lock.yaml
+
+      - name: Install So Clover dependencies
+        working-directory: games/soclover
+        run: pnpm install --frozen-lockfile
+
+      - name: Check So Clover
+        working-directory: games/soclover
+        run: pnpm check
+
+      - name: Test So Clover
+        working-directory: games/soclover
+        run: pnpm test
+
+      # The app throws at run time when this is empty, and the published site
+      # must not talk to an insecure instance, so a bad variable would publish
+      # a broken site. Fail here instead, without echoing the value.
+      - name: Check VITE_POCKETBASE_URL
+        env:
+          VITE_POCKETBASE_URL: ${{ vars.VITE_POCKETBASE_URL }}
+        run: |
+          if [ -z "$VITE_POCKETBASE_URL" ]; then
+            echo "::error::Repository variable VITE_POCKETBASE_URL is empty. Set it under Settings > Secrets and variables > Actions > Variables."
+            exit 1
+          fi
+          if [[ ! "$VITE_POCKETBASE_URL" =~ ^https://[^/[:space:]]+ ]]; then
+            echo "::error::Repository variable VITE_POCKETBASE_URL must be an https:// URL."
+            exit 1
+          fi
+
+      - name: Build So Clover
+        working-directory: games/soclover
+        env:
+          VITE_POCKETBASE_URL: ${{ vars.VITE_POCKETBASE_URL }}
+        run: pnpm build
+
+      - name: Add So Clover to the site
+        run: rsync -a --exclude='CNAME' games/soclover/dist/ dist/soclover/
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

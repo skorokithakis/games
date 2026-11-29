@@ -8,11 +8,12 @@
     window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true;
 
-  // Every game lives on another origin, outside the app's scope. Followed
-  // normally from the installed app, a game would open inside the app window
-  // with a browser bar. A new browsing context usually sends it to the full
-  // browser instead, and keeps this page in place. In a normal tab, links
-  // behave as they always did.
+  // Games are same-origin, so they open inside the installed app, which is what
+  // we want. Links to other sites (the repo links, mainly) are outside the
+  // app's scope: followed normally from the installed app they would open
+  // inside the app window with a browser bar. A new browsing context usually
+  // sends them to the full browser instead, and keeps this page in place. In a
+  // normal tab, links behave as they always did.
   if (isStandalone) {
     for (const link of document.querySelectorAll("a[href]")) {
       const target = new URL(link.href, window.location.href);
