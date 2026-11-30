@@ -1,7 +1,7 @@
 {
   "name": "Games by Stavros",
   "short_name": "Games",
-  "description": "Classic board games, ported to the browser by Stavros. No account needed!",
+  "description": "Party and board games, ported to the browser. No sign-up, just grab some friends and play!",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

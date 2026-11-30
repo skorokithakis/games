@@ -59,4 +59,4 @@ All games share one origin, so a new game must:
 - use only relative URLs for its assets, manifest `start_url` and `scope`, and any links it builds, because it runs under `/<slug>/`;
 - give its localStorage keys a prefix (as `quarto.`, `justone-` and `soclover.` do), because all games share one localStorage.
 
-The link preview image, `og-image.jpg`, is a screenshot of the page at 1200x630. It does not update itself: after you add a game, take the screenshot again and replace the file.
+The link preview image, `og-image.jpg`, is a screenshot of the page at 1200x630. It does not update itself: after you add a game, take the screenshot again and replace the file. Hide the install card first. The tagline wraps to two lines, so at 1200x630 the footer falls off the bottom; take the screenshot at 1300x683 and scale it down to 1200x630 to keep the footer in.
